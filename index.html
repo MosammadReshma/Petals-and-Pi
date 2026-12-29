@@ -17,44 +17,50 @@
 
 <section class="pg" id="2">
   <h3 id="roseHd">Rose</h3>
-  <div class="flower-graph">
-  <iframe
-    src="https://www.desmos.com/calculator/wu9tjsmiah?embed"
-    title="Interactive Graph"
-    class="flwrgraph">
-  </iframe>
+<div class="flower-graph">
+  <div class="flwrgraph"></div>
 </div>
   <div class="Rose">
     <div>
       <label for="petal">Number of Petals</label>
       <input type="range" id="petal" min="1" max="10" value="3">
-      <p class="no."></p>
+      <output class="range-value" for="petal">3</output>
       </div>
     <div>
       <label for="len">petal  length</label>
-      <input type="range" id="len" min="1" max="10">
+      <input type="range" id="len" min="1" max="10" value="5">
+      <output class="range-value" for="len">5</output>
       </div>
       <div>
       <label for="color">Color</label>
     <input type="color" id="color" value="#ffa8c1">
     </div>
   </div>
-
-
-  <button id="next2">Next</button>
-  <button id="back">back</button>
+  <div class="rose-actions">
+    <button id="back">&larr;</button>
+    <button id="next2">&rarr;</button>
+  </div>
 </section>
 
 <section class="pg" id="3">
+  <h3 id="hrtHd">Heart</h3>
+  <div class="heart-graph">
+  <div class="hrtgraph"></div>
   <div class="heart">
-    <p class="para">Curve</p>
-    <input type="range" id="curve" min="1" max="10">
-    <p class="no."></p>
-    <p class="para">Size</p>
-    <input type="range" id="size" min="1" max="10">
-    <p class="no."></p>
-    <button id="next3">next</button>
-    <button id="back2">back</button>
+    <div>
+      <label for="curve">Curve</label>
+      <input type="range" id="curve" min="1" max="10" value="5">
+      <output class="range-value" for="curve">5</output>
+    </div>
+    <div>
+      <label for="size">Size</label>
+      <input type="range" id="size" min="1" max="10" value="5">
+      <output class="range-value" for="size">5</output>
+    </div>
+  </div>
+  <div class="heart-actions">
+    <button id="back2">&larr;</button>
+    <button id="next3">&rarr;</button>
   </div>
 </section>
 
@@ -63,9 +69,12 @@
     <h3 class="end">Wanna know what happens when we combine them both?</h3>
   <div class="range">
   </div>
-  <button id="back3">back</button>
+  <button id="back3">&larr;</button>
+  <button id="next4">&rarr;</button>
   </div>
 </section>
+
+<script src="https://www.desmos.com/api/v1.8/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
 <script src="script.js"></script>
 </body>
 </html>

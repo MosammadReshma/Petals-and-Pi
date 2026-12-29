@@ -9,6 +9,7 @@ const next3 = document.getElementById("next3");
 let back=document.getElementById("back");
 let back2=document.getElementById("back2");
 let back3=document.getElementById("back3");
+const rangeInputs = document.querySelectorAll('.Rose input[type="range"], .heart input[type="range"]');
 
 // changing sections
 pg1.style.display = "block";
@@ -55,3 +56,72 @@ back3.addEventListener("click",function goPg3(){
     pg3.style.display="block";
     pg4.style.display="none";
 })
+
+// graphs
+rangeInputs.forEach((input) => {
+    const output = document.querySelector(`output[for="${input.id}"]`);
+    if (!input.value) {
+        input.value = input.id === "petal" ? "3" : "5";
+    }
+    output.textContent = input.value;
+
+    input.addEventListener("input", () => {
+        output.textContent = input.value;
+    });
+});
+const graph = Desmos.GraphingCalculator(
+    document.querySelector(".hrtgraph")
+);
+
+
+graph.setExpression({
+    id: "heart",
+    latex: "r=1-\\sin(\\theta)",
+    color: "#CD9FA0"
+});
+
+
+const flowerGraph = Desmos.GraphingCalculator(
+    document.querySelector(".flwrgraph")
+);
+
+flowerGraph.setExpression({
+    id: "rose",
+    latex: "r=3\\cos(5\\theta)"
+});
+
+const len = document.getElementById("len");
+
+function changeFlowerSize() {
+    const petalsize = len.value;
+    let size = petalsize * 2;
+const petalCount = petal.value;
+
+const n = petalCount % 2 === 0
+    ? petalCount / 2
+    : petalCount;
+
+    flowerGraph.setExpression({
+        id: "rose",
+        latex: `r=${size}\\cos(${n}\\theta)`
+    });
+
+}
+
+len.addEventListener("input", changeFlowerSize);
+changeFlowerSize();
+
+const petal = document.getElementById("petal");
+function changePetalNo() {
+    const petalNo = petal.value;
+    const n = petalNo % 2 === 0
+      ? petalNo / 2
+      : petalNo;
+
+    flowerGraph.setExpression({
+        id: "rose",
+        latex: `r=${len.value*2}\\cos(${n}\\theta)`
+    });
+}
+petal.addEventListener("input", changePetalNo);
+changePetalNo();
