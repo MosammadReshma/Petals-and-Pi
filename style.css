@@ -43,7 +43,7 @@ div {
 .next {
     border: solid 1px goldenrod;
     background-color: var(--accent);
-    border-radius: 5px;
+    border-radius: 10px;
     font-size: 22px;
     color: white;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
@@ -52,6 +52,7 @@ div {
 .intro {
     text-align: center;
     margin: auto;
+    animation: intro-enter 900ms ease-out both;
 }
 #intPara {
     margin-top: 0px;
@@ -63,6 +64,36 @@ div {
     flex-direction: column;
     gap: 10px;
     font-family: 'Reem Kufi Fun', sans-serif;
+    margin-left: 30px;
+    margin-right: 30px;
+    animation: intro-float 4s ease-in-out 900ms infinite;
+}
+
+@keyframes intro-enter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes intro-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro,
+    #intPara {
+        animation: none;
+    }
 }
 
 /*flower page*/
@@ -153,7 +184,7 @@ div {
     text-align: center;
     cursor: pointer;
     background: var(--accent);
-    border-radius: 50%;
+    border-radius: 55%;
 }
 
 #2 {
@@ -239,8 +270,7 @@ div {
     margin: 0 auto 30px;
 }
 
-#back2,
-#next3 {
+#back2 {
     border: 1px solid goldenrod;
     color: var(--sub);
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
