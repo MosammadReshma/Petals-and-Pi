@@ -23,4 +23,7 @@ It was my maths teacher from last year that made me fall in love with math and s
 - used for the formulae of the graphs
 - debugging, especially the flower graph
 - overall ai was used to help me find easier ways of implementing my features,***not*** replace my code
-***Note:***This project took a ridiculous amount of time which I AM embarrassed about cuz I was using my iPad to code so I was fighting with spaces and implementing ing shortcuts and extensions
+- 
+
+
+*** Note: ***This project took a ridiculous amount of time which I AM embarrassed about cuz I was using my iPad to code so I was fighting with spaces and implementing ing shortcuts and extensions
